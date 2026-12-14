@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <title>Vivaan – Aspiring AI Engineer</title>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#000000">
 <meta name="claude:search" content="Personal resume and portfolio page for Vivaan, an aspiring AI engineer from Chandigarh, India. Pure black theme with glowing animated background, a typing headline, an ask-about-me box that ranks profile facts like a retrieval pipeline, skills, projects, education and certifications. Like a developer portfolio or online CV.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
@@ -220,6 +222,11 @@ document.querySelectorAll(".card").forEach(function(c){
 /* reveal on scroll */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
 document.querySelectorAll(".rv").forEach(function(s){io.observe(s)});
+</script>
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js');
+  }
 </script>
 </body>
 </html>
