@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Vivaan – Aspiring AI Engineer</title>
+<meta name="claude:search" content="Personal resume and portfolio page for Vivaan, an aspiring AI engineer from Chandigarh, India. Pure black theme with glowing animated background, a typing headline, an ask-about-me box that ranks profile facts like a retrieval pipeline, skills, projects, education and certifications. Like a developer portfolio or online CV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--surface:#0b0b10;--ink:#f3f4fb;--muted:#9a9db3;--line:#1e2030;--a:#7c5cff;--b:#22d3ee;--grad:linear-gradient(110deg,#7c5cff,#22d3ee 60%,#7c5cff);
+color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.6;overflow-x:hidden}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);opacity:.38;z-index:0;pointer-events:none}
+.o1{width:340px;height:340px;background:var(--a);top:-90px;left:-90px;animation:drift 16s ease-in-out infinite alternate}
+.o2{width:300px;height:300px;background:var(--b);bottom:-100px;right:-80px;animation:drift 20s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(70px,50px) scale(1.15)}}
+main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:64px 22px 72px}
+h1{font-size:clamp(3.2rem,13vw,5.6rem);line-height:.95;margin:0 0 16px;font-weight:800;letter-spacing:-.04em;background:var(--grad);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-220% 0}}
+h2{font-size:1.6rem;margin:0 0 16px;font-weight:600;letter-spacing:-.01em}
+section{margin-top:60px}
+p{margin:0 0 12px;max-width:62ch}
+.lead{font-size:1.2rem;color:var(--muted)}
+.type{font-size:1.3rem;font-weight:600;min-height:1.9em}
+.type::after{content:"";display:inline-block;width:2px;height:1.1em;background:var(--b);margin-left:3px;vertical-align:-.15em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+a{color:var(--b)}
+:focus-visible{outline:3px solid var(--b);outline-offset:3px;border-radius:6px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{font:inherit;display:inline-block;padding:11px 20px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--a);box-shadow:0 6px 26px rgba(124,92,255,.35)}
+.btn.primary{background:var(--grad);background-size:200% 100%;border-color:transparent;color:#000}
+.status{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:7px 15px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:.9rem}
+.dot{width:9px;height:9px;border-radius:50%;background:#2fe38a;box-shadow:0 0 0 0 rgba(47,227,138,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(47,227,138,0)}100%{box-shadow:0 0 0 0 rgba(47,227,138,0)}}
+.card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(240px circle at var(--x,50%) var(--y,0%),rgba(124,92,255,.22),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::before{opacity:1}
+.ask{margin-top:34px}
+.ask .q{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.ask button{font:inherit;font-size:.9rem;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:background .2s}
+.ask button[aria-pressed="true"]{background:var(--grad);color:#000;border-color:transparent;font-weight:600}
+.chunk{padding:11px 0;border-top:1px solid var(--line)}
+.chunk:first-child{border-top:0}
+.chunk p{margin:0 0 8px}
+.bar{height:5px;border-radius:3px;background:#161829;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--grad);width:0;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.note{font-size:.85rem;color:var(--muted);margin:10px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:.95rem;transition:transform .2s,border-color .2s,box-shadow .2s}
+.chip:hover{transform:translateY(-3px);border-color:var(--b);box-shadow:0 6px 22px rgba(34,211,238,.25)}
+.grp{margin:0 0 8px;color:var(--muted);font-size:.9rem}
+.grp:not(:first-of-type){margin-top:22px}
+.proj{margin-bottom:14px}
+.proj h3{margin:0 0 6px;font-size:1.2rem}
+.proj p{color:var(--muted);margin:0 0 10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:.8rem;padding:3px 10px;border-radius:999px;background:#14162a;color:#b8b3ff}
+.tl{border-left:2px solid var(--line);padding-left:18px;margin-left:6px}
+.tl>div{position:relative;margin-bottom:18px}
+.tl>div::before{content:"";position:absolute;left:-25px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--a);box-shadow:0 0 12px var(--a)}
+.tl b{display:block}
+.tl span{color:var(--muted)}
+button.status{font:inherit;color:var(--ink);cursor:pointer}
+.chev{margin-left:4px;color:var(--b);font-weight:800;transition:transform .25s}
+.status[aria-expanded="true"] .chev{transform:rotate(45deg)}
+.otw{margin-top:12px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--surface);animation:fadein .35s ease}
+.otw[hidden]{display:none}
+@keyframes fadein{from{opacity:0;transform:translateY(-6px)}}
+footer{margin-top:64px;color:var(--muted);font-size:.9rem}
+.toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);opacity:0;background:#15172a;border:1px solid var(--a);padding:10px 18px;border-radius:999px;font-size:.9rem;z-index:5;transition:.3s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div>
+<main>
+  <header>
+    <h1>Vivaan</h1>
+    <div class="type" id="type" aria-label="Aspiring AI engineer"></div>
+    <p class="lead">B.E. Computer Science (AI &amp; ML) student at Chandigarh University, graduating in 2027. I build AI-powered applications and predictive models with Python and Java.</p>
+    <button class="status" type="button" id="otw" aria-expanded="false" aria-controls="otwp"><span class="dot"></span>Open to work<span class="chev">+</span></button>
+    <div class="otw" id="otwp" hidden>
+      <p class="grp" style="margin:0 0 10px">Preferred locations</p>
+      <div class="chips"><span class="chip">Gurugram</span><span class="chip">Noida</span><span class="chip">Hyderabad</span><span class="chip">Bangalore</span></div>
+      <p class="grp" style="margin:14px 0 0">Work mode: on-site</p>
+    </div>
+    <div class="btns">
+      <button class="btn primary" type="button" id="mail">Email me</button>
+      <a class="btn" href="https://github.com/iamvivaan">GitHub</a>
+      <a class="btn" href="https://linkedin.com/in/vivaan-arora-a70997280">LinkedIn</a>
+    </div>
+    <div class="card ask" aria-live="polite">
+      <p style="margin:0 0 12px;font-weight:600">Ask about me</p>
+      <div class="q" id="qs"></div>
+      <div id="out"></div>
+      <p class="note">Top matches from my profile, ranked the way a RAG pipeline returns them.</p>
+    </div>
+  </header>
+
+  <section class="rv" id="skills">
+    <h2>Skills</h2>
+    <p class="grp">AI and data</p>
+    <div class="chips"><span class="chip">Machine learning</span><span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">scikit-learn</span><span class="chip">Model evaluation</span><span class="chip">GenAI</span><span class="chip">LLMs</span></div>
+    <p class="grp">Languages</p>
+    <div class="chips"><span class="chip">Python</span><span class="chip">C++</span><span class="chip">Java</span><span class="chip">SQL</span></div>
+    <p class="grp">Web and tools</p>
+    <div class="chips"><span class="chip">Spring Boot</span><span class="chip">REST APIs</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Git and GitHub</span><span class="chip">Selenium</span></div>
+    <p class="grp">Core</p>
+    <div class="chips"><span class="chip">OOP</span><span class="chip">Data structures and algorithms</span><span class="chip">DBMS</span><span class="chip">Operating systems</span><span class="chip">Computer networks</span></div>
+  </section>
+
+  <section class="rv" id="projects">
+    <h2>Projects</h2>
+    <div class="card proj">
+      <h3>NeoVerse AI Assistant</h3>
+      <p>A conversational assistant that uses AI APIs to generate responses. I built the frontend and integrated the AI services.</p>
+      <div class="tags"><span>Java</span><span>Spring Boot</span><span>JavaScript</span><span>REST APIs</span></div>
+    </div>
+    <div class="card proj">
+      <h3>AI-Driven Predictive Healthcare Model</h3>
+      <p>A machine learning system for healthcare analysis, with data preprocessing, feature selection and model evaluation.</p>
+      <div class="tags"><span>Python</span><span>Pandas</span><span>NumPy</span><span>scikit-learn</span></div>
+    </div>
+  </section>
+
+  <section class="rv" id="education">
+    <h2>Education and certifications</h2>
+    <div class="tl">
+      <div><b>B.E. Computer Science (AI &amp; ML)</b><span>Chandigarh University, expected 2027</span></div>
+      <div><b>Class XII</b><span>Silver Bells Public School, Rohtak</span></div>
+      <div><b>Class X</b><span>Bhiwani Public School, Bhiwani</span></div>
+    </div>
+    <p class="grp" style="margin-top:22px">Certifications</p>
+    <div class="chips"><span class="chip">Microsoft Azure AI Fundamentals (AI-900)</span><span class="chip">C++ Programming</span><span class="chip">Python Programming</span><span class="chip">Oracle</span></div>
+  </section>
+
+  <section class="rv" id="experience">
+    <h2>Experience and achievements</h2>
+    <div class="card" style="margin-bottom:14px"><b>Internshala Student Partner</b><br><span style="color:var(--muted)">July to August 2025. Promoted educational programs and coordinated campus outreach and student engagement.</span></div>
+    <div class="card"><b>National-level cricket player</b><br><span style="color:var(--muted)">Cricket taught me teamwork, discipline and leadership.</span></div>
+  </section>
+
+  <section class="rv" id="contact">
+    <h2>Contact</h2>
+    <p>Hiring or want to collaborate? Tap the button to see my email, or message me on <a href="https://linkedin.com/in/vivaan-arora-a70997280">LinkedIn</a>.</p>
+    <button class="btn primary" type="button" id="mail2">Email me</button>
+  </section>
+  <footer>© 2026 Vivaan</footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var DATA={
+ "What do you build?":[["NeoVerse AI Assistant, a conversational assistant in Java and Spring Boot",94],["AI-driven predictive healthcare model in Python",88],["Machine learning with Pandas, NumPy and scikit-learn",70]],
+ "Which languages?":[["Python",95],["C++",88],["Java and SQL",80]],
+ "Any certifications?":[["Microsoft Certified: Azure AI Fundamentals (AI-900)",97],["C++ and Python programming certifications",84],["Oracle certification",70]],
+ "Education?":[["B.E. Computer Science (AI & ML), Chandigarh University, expected 2027",96],["Class XII and Class X completed",60]],
+ "Where and when?":[["Based in Chandigarh, India",92],["Open to on-site roles in Gurugram, Noida, Hyderabad and Bangalore",90]]
+};
+var qs=document.getElementById("qs"),out=document.getElementById("out");
+function show(k){
+  Array.prototype.forEach.call(qs.children,function(b){b.setAttribute("aria-pressed",b.textContent===k?"true":"false")});
+  out.innerHTML="";
+  DATA[k].forEach(function(c,i){
+    var d=document.createElement("div");d.className="chunk";
+    d.innerHTML='<p></p><div class="bar"><i></i></div>';
+    d.querySelector("p").textContent=c[0];
+    out.appendChild(d);
+    setTimeout(function(){d.querySelector("i").style.width=c[1]+"%"},60+i*120);
+  });
+}
+Object.keys(DATA).forEach(function(k){
+  var b=document.createElement("button");b.type="button";b.textContent=k;
+  b.onclick=function(){show(k)};qs.appendChild(b);
+});
+show(Object.keys(DATA)[0]);
+
+/* typing headline */
+var roles=["Aspiring AI Engineer","GenAI and LLM explorer","Python and Java developer","Azure AI-900 certified"],t=document.getElementById("type"),ri=0,ci=0,del=false;
+var still=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function tick(){
+  var w=roles[ri];
+  if(still){t.textContent=w;return}
+  ci+=del?-1:1;t.textContent=w.slice(0,ci);
+  var wait=del?35:70;
+  if(!del&&ci===w.length){del=true;wait=1400}
+  else if(del&&ci===0){del=false;ri=(ri+1)%roles.length;wait=350}
+  setTimeout(tick,wait);
+}
+tick();
+
+/* email appears only after the button is tapped */
+var toast=document.getElementById("toast");
+function say(m){toast.textContent=m;toast.classList.add("on");setTimeout(function(){toast.classList.remove("on")},2200)}
+function mail(e){
+  var a=["aroravivaan24","gmail.com"].join("@"),b=e.currentTarget;
+  if(b.dataset.on){location.href="mailto:"+a;return}
+  b.dataset.on="1";b.textContent=a;say("Tap again to open your mail app");
+}
+document.getElementById("mail").onclick=mail;
+document.getElementById("mail2").onclick=mail;
+
+/* open to work panel */
+var ob=document.getElementById("otw"),op=document.getElementById("otwp");
+ob.onclick=function(){var o=op.hidden;op.hidden=!o;ob.setAttribute("aria-expanded",o?"true":"false")};
+
+/* pointer glow on cards */
+document.querySelectorAll(".card").forEach(function(c){
+  c.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect();c.style.setProperty("--x",(e.clientX-r.left)+"px");c.style.setProperty("--y",(e.clientY-r.top)+"px")});
+});
+
+/* reveal on scroll */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll(".rv").forEach(function(s){io.observe(s)});
+</script>
+</body>
+</html>
