@@ -1,0 +1,18 @@
+/* 3D look for the whole page */
+h1,h2,footer .brand{text-shadow:0 1px 0 #b8952f,0 2px 0 #9c7d25,0 3px 0 #80661d,0 4px 0 #644f16,0 8px 14px #000}
+h1{text-shadow:none;filter:drop-shadow(0 2px 0 #9c7d25) drop-shadow(0 3px 0 #644f16) drop-shadow(0 8px 8px #000)}
+.btn,#cartbar,.prices button,.chips button,#back,#drawer button{box-shadow:0 5px 0 #6e571a,0 10px 16px #000a}
+.btn:hover,button:hover{box-shadow:0 7px 0 #6e571a,0 14px 20px #000a}
+.btn:active,button:active{transform:translateY(4px);box-shadow:0 1px 0 #6e571a}
+.prices [aria-pressed=true]{transform:translateY(3px);box-shadow:0 2px 0 #d4af37}
+#emblem{box-shadow:0 2px 0 #9c7d25,0 7px 0 #644f16,0 30px 40px #000}
+.stage,.row{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s}
+.stage{animation:float3d 7s ease-in-out infinite}
+@keyframes float3d{0%,100%{transform:perspective(800px) rotateX(calc(var(--rx,0deg) + 4deg)) rotateY(calc(var(--ry,0deg) - 12deg))}50%{transform:perspective(800px) rotateX(calc(var(--rx,0deg) - 3deg)) rotateY(calc(var(--ry,0deg) + 12deg)) translateY(-8px)}}
+.row{margin:14px 0;padding:18px 12px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,#211b12,#0e0c0a);box-shadow:0 7px 0 #4a3a12,0 18px 26px #000c}
+.row:last-child{border:1px solid var(--line)}
+.row:hover{background:linear-gradient(160deg,#2a2214,#100e0b)}
+dialog[open]{animation:pop3d .45s ease-out}
+@keyframes pop3d{from{opacity:0;transform:perspective(900px) rotateX(-35deg) translateY(60px)}}
+#momos3d{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.stage,.row{transform:none}}
