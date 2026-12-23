@@ -6,6 +6,8 @@
 <link rel="apple-touch-icon" href="/momope/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="/momope/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="MomoPe">
+<link rel="manifest" href="/momope/manifest.json">
+<meta name="theme-color" content="#060606">
 <title>MomoPe Rohtak | Ctrl + Eat + Repeat</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -227,5 +229,6 @@ const page=()=>{document.body.classList.toggle("m",location.hash=="#menu");scrol
 addEventListener("hashchange",page);page();
 $("#back").onclick=()=>{location.hash="home";document.body.classList.remove("m");scrollTo({top:0,behavior:"instant"})};
 </script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js')</script>
 </body>
 </html>

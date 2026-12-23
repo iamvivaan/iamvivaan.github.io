@@ -1,0 +1,24 @@
+{
+  "id": "/momope/",
+  "name": "MomoPe Rohtak",
+  "short_name": "MomoPe",
+  "description": "Order momos from the MomoPe Rohtak outlet.",
+  "start_url": "/momope/",
+  "scope": "/momope/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#060606",
+  "theme_color": "#060606",
+  "icons": [
+    {
+      "src": "/momope/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/momope/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
