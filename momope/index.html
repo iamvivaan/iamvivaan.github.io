@@ -106,6 +106,7 @@ footer .motto{letter-spacing:.2em;text-transform:uppercase;font-size:.75rem;font
 footer .meta{color:var(--w);font-size:.85rem;margin-top:14px}
 footer .copy{color:#aaa;font-size:.75rem;border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
 .stage:after{display:none}#emblem,#emblem:hover{animation:none;border-radius:18px}
+.c3d{margin-top:40px}#cart3d{width:100%;height:min(110vw,520px);touch-action:pan-y;cursor:grab}.c3d p{font-size:.85rem;color:#bbb}
 </style>
 </head>
 <body>
@@ -118,6 +119,7 @@ footer .copy{color:#aaa;font-size:.75rem;border-top:1px solid var(--line);margin
 <p class="tag">CRAFTED BY AI ENGINEER</p>
 <h1>Ctrl + Eat + Repeat</h1>
 <div class="acts" style="align-items:center"><a class="btn gold" href="#menu">Explore Menu</a><span>Order Now, Wait Never</span></div>
+<div class="c3d"><h2>Our 3D Cart</h2><div id="cart3d" role="img" aria-label="3D model of the MomoPe momo cart"></div><p>👆 Drag to rotate</p></div>
 </section>
 
 <div class="tick" aria-hidden="true"><div><span>Soya Moya Momos ✦ Paneer Pahadi Momos ✦ Kukdoo Ku Momos ✦ Soya Moya Momos ✦ Paneer Pahadi Momos ✦ Kukdoo Ku Momos ✦ Soya Moya Momos ✦ Paneer Pahadi Momos ✦ Kukdoo Ku Momos ✦ </span><span>Soya Moya Momos ✦ Paneer Pahadi Momos ✦ Kukdoo Ku Momos ✦ Soya Moya Momos ✦ Paneer Pahadi Momos ✦ Kukdoo Ku Momos ✦ Soya Moya Momos ✦ Paneer Pahadi Momos ✦ Kukdoo Ku Momos ✦ </span></div></div>
@@ -230,5 +232,7 @@ addEventListener("hashchange",page);page();
 $("#back").onclick=()=>{location.hash="home";document.body.classList.remove("m");scrollTo({top:0,behavior:"instant"})};
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js')</script>
+<script src="/momope/three.min.js" defer></script>
+<script src="/momope/cart3d.js" defer></script>
 </body>
 </html>
