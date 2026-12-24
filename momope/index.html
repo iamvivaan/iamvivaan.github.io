@@ -107,6 +107,12 @@ footer .meta{color:var(--w);font-size:.85rem;margin-top:14px}
 footer .copy{color:#aaa;font-size:.75rem;border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
 .stage:after{display:none}#emblem,#emblem:hover{animation:none;border-radius:18px}
 .c3d{margin-top:40px}#cart3d{width:100%;height:min(110vw,520px);touch-action:pan-y;cursor:grab}.c3d p{font-size:.85rem;color:#bbb}
+/* first page: only the 3D cart (the rest stays as fallback if 3D fails to load) */
+.hero:has(#cart3d canvas){display:flex;align-items:center;justify-content:center;padding:0 8px}
+.hero:has(#cart3d canvas)>:not(.c3d),.hero .c3d:has(canvas) p{display:none}
+body.m .hero{display:none}
+.hero .c3d:has(canvas){width:100%;margin:0}
+body:not(.m):has(#cart3d canvas) #momos3d{display:none}
 </style>
 <link rel="stylesheet" href="/momope/fx3d.css">
 </head>
@@ -235,5 +241,15 @@ $("#back").onclick=()=>{location.hash="home";document.body.classList.remove("m")
 <script src="/momope/three.min.js" defer></script>
 <script src="/momope/cart3d.js?v=2" defer></script>
 <script src="/momope/fx3d.js" defer></script>
+<script>
+/* tap the cart to open the menu; dragging still rotates it */
+(()=>{const b=document.getElementById('cart3d');let x,y;
+const go=()=>location.hash='menu';
+b.addEventListener('pointerdown',e=>{x=e.clientX;y=e.clientY});
+b.addEventListener('pointerup',e=>{if(x!==undefined&&Math.hypot(e.clientX-x,e.clientY-y)<8)go();x=undefined});
+b.addEventListener('pointercancel',()=>x=undefined);
+b.tabIndex=0;b.setAttribute('role','button');b.setAttribute('aria-label','MomoPe momo cart: open menu');
+b.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();go()}})})();
+</script>
 </body>
 </html>
