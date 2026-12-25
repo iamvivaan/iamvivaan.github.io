@@ -40,3 +40,8 @@ html.x3d body.m #menuCard{background:#12100ec4;backdrop-filter:blur(3px)}
 @media(prefers-reduced-motion:reduce){#drawer[open],#drawer[open]::backdrop,#items .line,html.x3d .cue{animation:none}}
 html.x3d .shot .acts .btn{text-shadow:none}
 html.x3d body:not(.m) #toast{top:108px}
+/* round logo, centred under Jai Guruji */
+html.x3d .top{flex-direction:column;justify-content:flex-start;gap:14px;left:0;right:0;top:14px}
+html.x3d .top .jai{order:-1;line-height:1.3}
+html.x3d .top .stage{width:min(48vw,24svh,220px);margin:0 auto}
+html.x3d .top #emblem{animation:none}

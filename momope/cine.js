@@ -161,7 +161,7 @@ const shots=[
 shots[1].az=spots[3][0]+.25; shots[2].az=spots[4][0]+.2; if(shots[2].az<shots[1].az)shots[2].az+=Math.PI*2;
 const rig={p:0,intro:still?1:0};
 const sections=[...hero.querySelectorAll('.shot')];
-const heading=hero.querySelector('h1');
+const heading=hero.querySelector('h1');const logo=document.getElementById('stage');
 if(G&&ST&&sections.length>1){
   G.registerPlugin(ST);
   G.to(rig,{p:shots.length-1,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom bottom',scrub:still?true:.8}});
@@ -218,7 +218,7 @@ R.setAnimationLoop(now=>{
   /* distance that fits the whole plate on this screen */
   const tanV=Math.tan(T.MathUtils.degToRad(cam.fov/2)),fit=Math.max(3.65/(tanV*cam.aspect),3.5/tanV*.95);
   /* first shot: keep the plate inside the free space between header and heading */
-  const top0=96,bot0=Math.max(top0+160,(heading.offsetTop||H*.7)-6),free=bot0-top0;
+  const top0=logo?logo.offsetTop+logo.offsetParent.offsetTop+logo.offsetHeight+8:96,bot0=Math.max(top0+160,(heading.offsetTop||H*.7)-6),free=bot0-top0;
   const d0=Math.max(3.65/(tanV*cam.aspect),4.7/(2*tanV*free/H)),up0=.5-(top0+free/2)/H;
   const da=i===0?d0:fit*a.d,db=fit*b.d,ua=i===0?up0:a.up;
   const dist=L(da,db,f)*(1+(1-rig.intro)*.9);
