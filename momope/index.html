@@ -105,17 +105,8 @@ footer .brand{font-size:2rem;letter-spacing:.04em}
 footer .motto{letter-spacing:.2em;text-transform:uppercase;font-size:.75rem;font-weight:800}
 footer .meta{color:var(--w);font-size:.85rem;margin-top:14px}
 footer .copy{color:#aaa;font-size:.75rem;border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
-.stage:after{display:none}#emblem,#emblem:hover{animation:none;border-radius:18px}
 .c3d{margin-top:40px}#cart3d{width:100%;height:min(110vw,520px);touch-action:pan-y;cursor:grab}.c3d p{font-size:.85rem;color:#bbb}
-/* first page: the 3D cart takes the round logo's place (logo stays only if 3D fails to load) */
-.hero:has(#cart3d canvas){display:flex;flex-direction:column;align-items:center;padding-top:20px}
-.hero:has(#cart3d canvas) #stage{display:none}
-.hero:has(#cart3d canvas)>.jai{order:-2;align-self:stretch}
-.hero .c3d:has(canvas){order:-1;width:100%;margin:0}
-.hero .c3d:has(canvas) #cart3d{height:min(100vw,460px)}
-body.m .hero{display:none}
 </style>
-<link rel="stylesheet" href="/momope/fx3d.css">
 </head>
 <body>
 <div id="bar"></div>
@@ -126,7 +117,6 @@ body.m .hero{display:none}
 </div>
 <h1>Ctrl + Eat + Repeat</h1>
 <div class="acts" style="align-items:center"><a class="btn gold" href="#menu">Explore Menu</a><span>Order Now, Wait Never</span></div>
-<div class="c3d"><div id="cart3d" role="img" aria-label="3D model of the MomoPe momo cart"></div><p>👆 Drag to rotate</p></div>
 </section>
 
 <div class="tick" aria-hidden="true"><div><span>Soya Moya Momos ✦ Paneer Pahadi Momos ✦ Kukdoo Ku Momos ✦ Soya Moya Momos ✦ Paneer Pahadi Momos ✦ Kukdoo Ku Momos ✦ Soya Moya Momos ✦ Paneer Pahadi Momos ✦ Kukdoo Ku Momos ✦ </span><span>Soya Moya Momos ✦ Paneer Pahadi Momos ✦ Kukdoo Ku Momos ✦ Soya Moya Momos ✦ Paneer Pahadi Momos ✦ Kukdoo Ku Momos ✦ Soya Moya Momos ✦ Paneer Pahadi Momos ✦ Kukdoo Ku Momos ✦ </span></div></div>
@@ -240,17 +230,5 @@ $("#back").onclick=()=>{location.hash="home";document.body.classList.remove("m")
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js')</script>
 <script src="/momope/three.min.js" defer></script>
-<script src="/momope/cart3d.js?v=2" defer></script>
-<script src="/momope/fx3d.js" defer></script>
-<script>
-/* tap the cart to open the menu; dragging still rotates it */
-(()=>{const b=document.getElementById('cart3d');let x,y;
-const go=()=>location.hash='menu';
-b.addEventListener('pointerdown',e=>{x=e.clientX;y=e.clientY});
-b.addEventListener('pointerup',e=>{if(x!==undefined&&Math.hypot(e.clientX-x,e.clientY-y)<8)go();x=undefined});
-b.addEventListener('pointercancel',()=>x=undefined);
-b.tabIndex=0;b.setAttribute('role','button');b.setAttribute('aria-label','MomoPe momo cart: open menu');
-b.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();go()}})})();
-</script>
 </body>
 </html>
