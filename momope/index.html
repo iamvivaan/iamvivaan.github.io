@@ -107,13 +107,13 @@ footer .meta{color:var(--w);font-size:.85rem;margin-top:14px}
 footer .copy{color:#aaa;font-size:.75rem;border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
 .stage:after{display:none}#emblem,#emblem:hover{animation:none;border-radius:18px}
 .c3d{margin-top:40px}#cart3d{width:100%;height:min(110vw,520px);touch-action:pan-y;cursor:grab}.c3d p{font-size:.85rem;color:#bbb}
-/* first page: only the 3D cart (the rest stays as fallback if 3D fails to load) */
-.hero:has(#cart3d canvas){display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px 8px 32px}
-.hero:has(#cart3d canvas)>:not(.c3d):not(.acts),.hero:has(#cart3d canvas)>.acts>span,.hero .c3d:has(canvas) p{display:none}
+/* first page: the 3D cart takes the round logo's place (logo stays only if 3D fails to load) */
+.hero:has(#cart3d canvas){display:flex;flex-direction:column;align-items:center;padding-top:20px}
+.hero:has(#cart3d canvas) #stage{display:none}
+.hero:has(#cart3d canvas)>.jai{order:-2;align-self:stretch}
+.hero .c3d:has(canvas){order:-1;width:100%;margin:0}
+.hero .c3d:has(canvas) #cart3d{height:min(100vw,460px)}
 body.m .hero{display:none}
-.hero:has(#cart3d canvas)>.acts{order:2;margin-top:8px}
-.hero .c3d:has(canvas){width:100%;margin:0}
-body:not(.m):has(#cart3d canvas) #momos3d{display:none!important}
 </style>
 <link rel="stylesheet" href="/momope/fx3d.css">
 </head>
