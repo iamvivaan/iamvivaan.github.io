@@ -122,6 +122,7 @@ footer .copy{color:#aaa;font-size:.75rem;border-top:1px solid var(--line);margin
 <div class="tick" aria-hidden="true"><div><span>Soya Moya Momos ✦ Paneer Pahadi Momos ✦ Kukdoo Ku Momos ✦ Soya Moya Momos ✦ Paneer Pahadi Momos ✦ Kukdoo Ku Momos ✦ Soya Moya Momos ✦ Paneer Pahadi Momos ✦ Kukdoo Ku Momos ✦ </span><span>Soya Moya Momos ✦ Paneer Pahadi Momos ✦ Kukdoo Ku Momos ✦ Soya Moya Momos ✦ Paneer Pahadi Momos ✦ Kukdoo Ku Momos ✦ Soya Moya Momos ✦ Paneer Pahadi Momos ✦ Kukdoo Ku Momos ✦ </span></div></div>
 <section id="menu" class="rv">
 <button type="button" id="back" style="position:relative;z-index:10">← Back</button>
+<div class="c3d" style="margin:8px 0 16px"><div id="cart3d" role="img" aria-label="3D model of the MomoPe momo cart"></div><p>👆 Drag to rotate</p></div>
 <h2>OUR MENU</h2><p style="margin-bottom:18px">10 pieces per plate. Pick a style and your chutneys.</p>
 <div id="menuCard"></div>
 </section>
@@ -230,5 +231,6 @@ $("#back").onclick=()=>{location.hash="home";document.body.classList.remove("m")
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js')</script>
 <script src="/momope/three.min.js" defer></script>
+<script src="/momope/cart3d.js?v=2" defer></script>
 </body>
 </html>
