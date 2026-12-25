@@ -119,12 +119,16 @@ body.m .hero{display:none}
 #welcome .jai{align-self:stretch}
 body.w #welcome{display:flex}
 body.w .hero{display:none!important}
+/* page 1 = welcome, page 2 = 3D cart with the menu below it */
+body.m .hero.hero{display:block!important;min-height:0;padding:12px 8px 0}
+body.m .hero.hero>:not(.c3d){display:none}
+body.m .hero .c3d #cart3d{height:min(90vw,420px)}
 </style>
 <link rel="stylesheet" href="/momope/fx3d.css">
 </head>
 <body>
 <div id="bar"></div>
-<div id="welcome"><p class="jai">🙏 Jai Guruji 🙏</p><a class="btn gold" href="#home">Enter</a></div>
+<div id="welcome"><p class="jai">🙏 Jai Guruji 🙏</p><a class="btn gold" href="#menu">Explore Menu</a></div>
 <section class="hero">
 <p class="jai">🙏 Jai Guruji 🙏</p>
 <div class="stage" id="stage">
@@ -259,8 +263,8 @@ b.tabIndex=0;b.setAttribute('role','button');b.setAttribute('aria-label','MomoPe
 b.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();go()}})})();
 </script>
 <script>
-/* welcome page shows only on the plain link (no #home or #menu) */
-(()=>{const w=()=>document.body.classList.toggle('w',!location.hash);addEventListener('hashchange',w);w()})();
+/* welcome page shows everywhere except #menu */
+(()=>{const w=()=>document.body.classList.toggle('w',location.hash!='#menu');addEventListener('hashchange',w);w()})();
 </script>
 </body>
 </html>
