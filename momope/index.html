@@ -114,21 +114,11 @@ footer .copy{color:#aaa;font-size:.75rem;border-top:1px solid var(--line);margin
 .hero .c3d:has(canvas){order:-1;width:100%;margin:0}
 .hero .c3d:has(canvas) #cart3d{height:min(100vw,460px)}
 body.m .hero{display:none}
-/* separate welcome page, shown before the cart page */
-#welcome{display:none;min-height:100dvh;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:24px}
-#welcome .jai{align-self:stretch}
-body.w #welcome{display:flex}
-body.w .hero{display:none!important}
-/* page 1 = welcome, page 2 = 3D cart with the menu below it */
-body.m .hero.hero{display:block!important;min-height:0;padding:12px 8px 0}
-body.m .hero.hero>:not(.c3d){display:none}
-body.m .hero .c3d #cart3d{height:min(90vw,420px)}
 </style>
 <link rel="stylesheet" href="/momope/fx3d.css">
 </head>
 <body>
 <div id="bar"></div>
-<div id="welcome"><p class="jai">🙏 Jai Guruji 🙏</p><a class="btn gold" href="#menu">Explore Menu</a></div>
 <section class="hero">
 <p class="jai">🙏 Jai Guruji 🙏</p>
 <div class="stage" id="stage">
@@ -261,10 +251,6 @@ b.addEventListener('pointerup',e=>{if(x!==undefined&&Math.hypot(e.clientX-x,e.cl
 b.addEventListener('pointercancel',()=>x=undefined);
 b.tabIndex=0;b.setAttribute('role','button');b.setAttribute('aria-label','MomoPe momo cart: open menu');
 b.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();go()}})})();
-</script>
-<script>
-/* welcome page shows everywhere except #menu */
-(()=>{const w=()=>document.body.classList.toggle('w',location.hash!='#menu');addEventListener('hashchange',w);w()})();
 </script>
 </body>
 </html>
