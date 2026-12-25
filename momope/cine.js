@@ -162,7 +162,7 @@ shots[1].az=spots[3][0]+.25; shots[2].az=spots[4][0]+.2; if(shots[2].az<shots[1]
 const rig={p:0,intro:still?1:0};
 const sections=[...hero.querySelectorAll('.shot')];
 const heading=hero.querySelector('h1');
-if(G&&ST){
+if(G&&ST&&sections.length>1){
   G.registerPlugin(ST);
   G.to(rig,{p:shots.length-1,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom bottom',scrub:still?true:.8}});
   if(!still){
@@ -170,6 +170,10 @@ if(G&&ST){
     momos.forEach((g,i)=>G.to(g.userData,{in:0,duration:1.4,delay:.25+i*.11,ease:'back.out(1.5)'}));
     sections.slice(1).forEach(s=>G.from(s.querySelectorAll('h2,p,.acts,.quick'),{y:50,opacity:0,stagger:.12,duration:.9,ease:'power3.out',scrollTrigger:{trigger:s,start:'top 45%',toggleActions:'play none none reverse'}}));
   }
+}else if(G&&!still){
+  /* single-screen first page: just the opening dolly and momo entrance */
+  G.to(rig,{intro:1,duration:3,ease:'power3.out'});
+  momos.forEach((g,i)=>G.to(g.userData,{in:0,duration:1.4,delay:.25+i*.11,ease:'back.out(1.5)'}));
 }else{rig.intro=1;momos.forEach(g=>g.userData.in=0)}
 
 /* page 2: rows rise into place, page change is a soft push */
